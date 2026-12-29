@@ -1,0 +1,15 @@
+{
+  "name": "search_items",
+  "description": "Search the catalog. Read-only. Use before hold_item. Returns at most max_results items.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "query": {"type": "string", "minLength": 2, "description": "What the user wants, in a few words"},
+      "available_from": {"type": "string", "format": "date", "description": "YYYY-MM-DD"},
+      "sort": {"type": "string", "enum": ["relevance", "price_low", "price_high"]},
+      "max_results": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5}
+    },
+    "required": ["query"],
+    "additionalProperties": false
+  }
+}
